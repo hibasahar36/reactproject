@@ -1,0 +1,77 @@
+.commentInputContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #f8f9fa;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    max-width: 600px;
+    width: 100%;
+}
+
+.commentLabel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #333;
+}
+
+
+.commentInputField {
+    padding: 10px 14px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+
+.commentInputField:focus {
+    border-color: #26667F;
+    box-shadow: 0 0 0 2px rgba(38, 102, 127, 0.2);
+}
+
+
+.commentButtonGroup {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+
+.btnPrimary {
+    background-color: #26667F;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btnPrimary:hover {
+    background-color: #1d4d60;
+}
+
+
+.btnSecondary {
+    background-color: transparent;
+    color: #26667F;
+    border: 1px solid #26667F;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btnSecondary:hover {
+    background-color: #f0f6f8;
+}
