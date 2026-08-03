@@ -23,7 +23,6 @@ function ProfileHeader(props) {
             <div className={styles.profileCard}>
                 <div className={styles.profileLeft}>
                     <FaUserCircle className={styles.profileImg} />
-                    {/* <button className={styles.SignOutBtn} onClick={handleSignOut}><div className="ProfileIcon"><FaRightFromBracket /><p>Sign out</p></div></button> */}
                 </div>
 
                 <div className={styles.profileRight}>

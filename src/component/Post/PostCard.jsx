@@ -1,8 +1,12 @@
 import { useLocation, useNavigate } from "react-router-dom";
+import { useState } from "react";
 import Comment from "../Comment/Comment";
+import DeleteConfirmation from "./DeleteConfirmation";
 import commentIcon from "../../assets/comment-icon.jfif";
 import styles from "./PostCards.module.css"
 function PostCard(props) {
+
+    const [showDeleteModal, setShowDeleteModal] = useState(false);
 
     const navigate = useNavigate()
     const location = useLocation()
@@ -31,7 +35,6 @@ function PostCard(props) {
             return `${secs} second${secs > 1 ? 's' : ''} ago`
     }
 
-
     return (
         <div className={styles.postcontainer}>
             <div className={styles.postMetadata}>
@@ -46,9 +49,16 @@ function PostCard(props) {
                 <p>{sentenceCase(props.p.body)}</p>
             </div>
             <div className={styles.postFooter}>
-                {path === "/Profile" || props.p.userId === props.currUser.id ? <button className={styles.deleteBtn} onClick={() => props.deletePost(props.p.id)}>Delete post</button> : null}
+                {path === "/Profile" || props.p.userId === props.currUser.id ? <button className={styles.deleteBtn} onClick={() => { setShowDeleteModal(true) }}>Delete post</button> : null}
                 <button className={styles.viewBtn} onClick={viewPost}>Read more →</button>
             </div>
+            {showDeleteModal && (
+                <DeleteConfirmation
+                    p={props.p}
+                    deletePost={props.deletePost}
+                    closeModal={() => setShowDeleteModal(false)}
+                />
+            )}
         </div >
     );
 }

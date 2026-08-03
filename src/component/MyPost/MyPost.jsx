@@ -11,14 +11,12 @@ function MyPost(props) {
 
     return (
         <div className={styles.mypost}>
-            {/* <div className={styles.mypostHeader}>
-                <h1 >My Posts</h1>
-                <p>Manage, edit and organize your published posts.</p>
-            </div> */}
-
             <div>
                 {myPost.length > 0 ? (
-                    <ul className={styles.mypostList}>{myPost}</ul>) : (<p>You haven't created any posts yet!</p>
+                    <ul className={styles.mypostList}>{myPost}</ul>) : (
+                    <div className={styles.noPost}>
+                        <p>You haven't created any posts yet!</p>
+                    </div>
                 )}
             </div>
         </div>

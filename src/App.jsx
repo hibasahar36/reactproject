@@ -101,6 +101,7 @@ function App() {
         <CreatePost
           currUser={currUser}
           postArray={postArray}
+          deletePost={deletePost}
           addNewPost={addNewPost} />
       </ProtectedRoutes>} />
 
