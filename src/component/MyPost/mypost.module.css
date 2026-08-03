@@ -1,0 +1,32 @@
+.mypost {
+    background-color: #ffffff;
+    min-height: 100vh;
+    margin: 1rem 0;
+}
+
+.mypostHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: lighter;
+    margin-bottom: 2rem;
+}
+
+.mypostHeader h1 {
+    color: #111827;
+}
+
+.mypostHeader p {
+    color: #6B7280;
+}
+
+.mypostList {
+    list-style: none;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0.5rem;
+    margin: 0;
+    display: flex;
+    gap: 1.5rem;
+}

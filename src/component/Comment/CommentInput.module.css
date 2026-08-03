@@ -6,7 +6,7 @@
     padding: 16px;
     border-radius: 8px;
     border: 1px solid #e0e0e0;
-    max-width: 600px;
+    max-width: 1200px;
     width: 100%;
 }
 
@@ -20,7 +20,7 @@
 }
 
 
-.commentInputField {
+/* .commentInputField {
     padding: 10px 14px;
     font-size: 1rem;
     border: 1px solid #ccc;
@@ -33,7 +33,7 @@
 .commentInputField:focus {
     border-color: #26667F;
     box-shadow: 0 0 0 2px rgba(38, 102, 127, 0.2);
-}
+} */
 
 
 .commentButtonGroup {
@@ -60,7 +60,7 @@
 }
 
 
-.btnSecondary {
+/* .btnSecondary {
     background-color: transparent;
     color: #26667F;
     border: 1px solid #26667F;
@@ -74,4 +74,4 @@
 
 .btnSecondary:hover {
     background-color: #f0f6f8;
-}
+} */

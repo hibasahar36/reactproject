@@ -1,30 +1,55 @@
-import "./CommentCard.css"
+import { useFormik } from "formik";
+import * as Yup from "yup"
+import styles from "./CommentCard.module.css"
+import { useNavigate } from "react-router-dom";
 function CommentCard(props) {
+
+    const navigate = useNavigate()
+
+    const formik = useFormik({
+        initialValues: {
+            body: ''
+        },
+        validationSchema: Yup.object({
+            body: Yup.string().required("Required")
+        }),
+        onSubmit: values => {
+            props.updatedComment(values.body)
+        }
+    })
+
     return (
-        <div className="commentCard">
-            <div className="commentBody">
+        <div className={styles.commentCard}>
+            <div className={styles.commentBody}>
                 <p>{props.c.body}</p>
             </div>
 
-            <div className="commentFooter">
-                {props.c.userId === props.currUser &&
-                    <button onClick={() => props.edit(props.c.id)}>Edit</button>
+            <div className={styles.commentFooter}>
+                {props.c.email === props.currUser.email &&
+                    <>
+                        <button onClick={() => props.edit(props.c.id)}>Edit</button>
+                        <button className="delete-btn" onClick={() => props.deleteComment(props.c.id)}>Delete</button>
+                    </>
                 }
 
                 {(props.editingCommentId === props.c.id && props.editComment) && (
-                    <>
-                        <label>Comment:
-                            <input value={props.body} onChange={props.handelContentChange} type="text" />
-                        </label>
-                        <button onClick={props.updatedComment}>Save</button>
-                    </>
-                )}
 
-                {props.c.userId === props.currUser &&
-                    <button className="delete-btn" onClick={() => props.deleteComment(props.c.id)}>Delete</button>
-                }
+                    <form onSubmit={formik.handleSubmit}>
+                        <label>Comment:</label>
+                        <InputFeild
+                            feildName={"body"}
+                            type={"text"}
+                            handleChange={formik.handleChange}
+                            handleBlur={formik.handleBlur}
+                            value={formik.values.body}
+                            error={formik.touched.body && formik.errors.body}
+                            errorMessage={formik.errors.body}
+                        />
+                        <button type="submit" >Save</button>
+                    </form>
+                )}
             </div>
-        </div>
+        </div >
     );
 }
 

@@ -5,15 +5,10 @@ import CommentCard from "./CommentCard";
 function Comment(props) {
 
     const [commentId, setCommentId] = useState(1000);
-    const [body, setBody] = useState("");
     const [showAllComments, setShowAllComments] = useState(true);
     const [editingCommentId, setEditingCommentId] = useState(null);
     const [editComment, setEditComment] = useState(false);
     const [editIndex, setEditIndex] = useState(null);
-
-    function handelContentChange(e) {
-        setBody(e.target.value)
-    }
 
     function createCommentobj(commentText) {
         const cmtId = commentId + 1
@@ -22,18 +17,20 @@ function Comment(props) {
             id: cmtId,
             postId: props.postId,
             body: commentText,
-            userId: props.currUser,
+            name: props.currUser.name,
+            email: props.currUser.email
         }
         return commentContent
     }
 
-    function post(commentText) {
-        props.postComments(createCommentobj(commentText))
-        setShowAllComments(true)
-    }
-
     function showAll() {
         setShowAllComments(prev => !prev)
+    }
+
+    function post(commentText) {
+        const obj = createCommentobj(commentText)
+        const newArray = ([...props.comments, obj])
+        props.setComments(newArray)
     }
 
     function edit(id) {
@@ -41,15 +38,14 @@ function Comment(props) {
         setEditComment(true)
         const idx = props.comments.findIndex(c => c.id === id);
         setEditIndex(idx)
-        setBody(props.comments[idx].body)
     }
 
-    function updatedComment() {
+    function updatedComment(body) {
         const updatedArray = [...props.comments]
         updatedArray[editIndex].body = body
         props.setComments(updatedArray)
         setEditComment(false)
-        setShowAllComments(true)
+
     }
 
     function deleteComment(id) {
@@ -58,17 +54,14 @@ function Comment(props) {
     }
 
     const displayComments = props.comments
-        .filter(c => c.postId === props.postId)
         .map((c, index) => (
             <li key={c.id} className="commentItem">
                 <CommentCard
                     c={c}
                     currUser={props.currUser}
-                    handelContentChange={handelContentChange}
                     updatedComment={updatedComment}
                     deleteComment={deleteComment}
                     editingCommentId={editingCommentId}
-                    body={body}
                     editComment={editComment}
                     edit={edit}
                 />
@@ -78,10 +71,10 @@ function Comment(props) {
     return (
         <div>
             <CommentInput post={post} showAll={showAll} />
-            {showAllComments && <div className="commentListCard">
-                <ul>{displayComments}</ul>
-            </div>}
-        </div>
+            <div className="commentListCard">
+                <ul style={{ listStyleType: 'none' }}>{displayComments}</ul>
+            </div>
+        </div >
     );
 
 }

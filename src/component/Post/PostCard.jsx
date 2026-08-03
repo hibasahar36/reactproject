@@ -1,38 +1,55 @@
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Comment from "../Comment/Comment";
 import commentIcon from "../../assets/comment-icon.jfif";
-import "./postCards.css"
+import styles from "./PostCards.module.css"
 function PostCard(props) {
+
+    const navigate = useNavigate()
+    const location = useLocation()
+    const path = location.pathname
 
     function sentenceCase(text) {
         return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
     }
 
+    function viewPost() {
+        console.log("view post ran")
+        const postId = props.p.id
+        navigate(`/Post/${postId}`)
+    }
+
+    function calcPostAge() {
+        const millisecs = Date.now() - props.p.created;
+        const secs = Math.floor(millisecs / 1000)
+        const mins = Math.floor(secs / 60)
+        const hours = Math.floor(mins / 60)
+        if (hours > 0)
+            return `${hours} hour${hours > 1 ? 's' : ''} ago`
+        if (mins > 0)
+            return `${mins} minute${mins > 1 ? 's' : ''} ago`
+        if (secs > 0)
+            return `${secs} second${secs > 1 ? 's' : ''} ago`
+    }
+
+
     return (
-        <div className="postcontainer">
-            <div className="postHeader">
+        <div className={styles.postcontainer}>
+            <div className={styles.postMetadata}>
+                {props.p.userId >= 1 && props.p.userId <= 10 ? <p>User {props.p.userId}</p> : <p>{props.p.userName}</p>}
+                {props.p.userId >= 1 && props.p.userId <= 10 ? <p>1 year ago</p> : <p>{calcPostAge()}</p>}
+            </div>
+            <div className={styles.postHeader}>
                 <h2>{sentenceCase(props.p.title)}</h2>
             </div>
             <hr />
-            <div className="postBody">
+            <div className={styles.postBody}>
                 <p>{sentenceCase(props.p.body)}</p>
             </div>
-            <div className="postFooter">
-                {props.showCommentId === props.p.id ? <Comment
-                    postId={props.p.id}
-                    currUser={props.currUser}
-                    postComments={props.postComments}
-                    comments={props.comments}
-                    setComments={props.setComments} />
-                    :
-                    (
-                        <button className="commentBtn" onClick=
-                            {() => props.navComment(props.p.id)}> <img src={commentIcon} alt="" /></button>
-                    )}
-                { }
+            <div className={styles.postFooter}>
+                {path === "/Profile" || props.p.userId === props.currUser.id ? <button className={styles.deleteBtn} onClick={() => props.deletePost(props.p.id)}>Delete post</button> : null}
+                <button className={styles.viewBtn} onClick={viewPost}>Read more →</button>
             </div>
-
-        </div>
+        </div >
     );
 }
 export default PostCard

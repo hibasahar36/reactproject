@@ -1,28 +1,35 @@
-import "./nav.css"
-import { NavLink as Link } from "react-router-dom";
-import profileLogo from "../../assets/profilelogo.jpg";
-function Nav() {
+import styles from "./nav.module.css"
+import { NavLink, useLocation } from "react-router-dom";
+import { FaHouse } from "react-icons/fa6";
+import { FaPenToSquare } from "react-icons/fa6";
+import { FaUserCircle } from "react-icons/fa";
+import { FaRightFromBracket } from "react-icons/fa6";
 
+function Nav(props) {
+    const location = useLocation()
     return (
-        <div className="navContainer">
+        <div className={styles.navContainer}>
 
-            <div className="leftnav">
-                <ul className="navList">
-                    <li> <Link to="/Post">Home</Link> </li>
-                    <li><Link to="/Profile">Profile</Link></li>
-                    <li> <Link to="/CreatePost">Create Post</Link> </li>
-                </ul>
+            <div className={styles.leftnav}>
+
+                <NavLink to="/Post" className={({ isActive }) =>
+                    isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink
+                }><FaHouse className={styles.reactIcon} /> Home </NavLink>
+                <NavLink to="/CreatePost" className={({ isActive }) =>
+                    isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink
+                }><FaPenToSquare className={styles.reactIcon} /> My Post</NavLink>
+                <NavLink to="/Profile" className={({ isActive }) =>
+                    isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink
+                }><FaUserCircle className={styles.reactIcon} /> Profile</NavLink>
             </div>
 
-            <div className="right">
-                <ul className="navList">
-                    {/* <li><img src={profileLogo} alt="profile-logo" /></li> */}
-                    <li><Link to="/Signup">SignUp</Link></li>
-                    <li><Link to="/">Login</Link></li>
-                </ul>
+            <div className={styles.rightnav}>
+                <NavLink to="/" className={({ isActive }) =>
+                    isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink
+                }><FaRightFromBracket /> Sign out</NavLink>
             </div>
 
-        </div>
+        </div >
     );
 }
 export default Nav

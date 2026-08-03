@@ -1,35 +1,45 @@
-import { useState } from "react";
-import "./CommentInput.css";
+import styles from "./CommentInput.module.css";
+import InputFeild from "../Signup/InputFeild"
+import { useFormik } from "formik";
+import * as Yup from "yup"
 
 function CommentInput(props) {
-    const [body, setBody] = useState("");
 
-    const handleBodyChange = e => setBody(e.target.value);
-
-    function handlePostClick() {
-        props.post(body);
-        setBody("");
+    function handlePostClick(body) {
+        props.post(body)
+        formik.resetForm()
     }
 
+    const formik = useFormik({
+        initialValues: {
+            body: '',
+        },
+        validationSchema: Yup.object({
+            body: Yup.string().required("Required")
+        }),
+        onSubmit: (values) => {
+            handlePostClick(values.body)
+        }
+    })
+
     return (
-        <div className="commentInputContainer">
-            <label className="commentLabel">
+        <form onSubmit={formik.handleSubmit} className={styles.commentInputContainer}>
+            <label className={styles.commentLabel}>Comment:</label>
+            <InputFeild
+                feildName={"body"}
+                type={"text"}
+                handleChange={formik.handleChange}
+                handleBlur={formik.handleBlur}
+                value={formik.values.body}
+                error={formik.touched.body && formik.errors.body}
+                errorMessage={formik.errors.body}
+                placeholder="Write a comment..."
+            />
 
-                Comment:
-                <input
-                    type="text"
-                    value={body}
-                    onChange={handleBodyChange}
-                    className="commentInputField"
-                    placeholder="Write a comment..."
-                />
-            </label>
-
-            <div className="commentButtonGroup">
-                <button className="btnPrimary" onClick={handlePostClick}>Post</button>
-                <button className="btnSecondary" onClick={props.showAll}>Comments</button>
+            <div className={styles.commentButtonGroup}>
+                <button type="submit" className={styles.btnPrimary}>Post</button>
             </div>
-        </div>
+        </form>
     );
 }
 

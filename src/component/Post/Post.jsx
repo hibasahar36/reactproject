@@ -1,74 +1,60 @@
 import { useState } from "react";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import "./Post.css"
+import styles from "./Post.module.css"
 import Comment from "../Comment/Comment";
 import Nav from "../Navbar/Nav";
 import PostCard from "./PostCard";
 import commentIcon from "../../assets/comment-icon.jfif";
 
 function Post(props) {
-
-    const [comments, setComments] = useState([])
-    const [showCommentId, setCommentId] = useState()
-
     useEffect(() => {
         async function loadData() {
-            if (props.postArray.length === 0) {
-                const postRes = await fetch("https://jsonplaceholder.typicode.com/posts");
-                const posts = await postRes.json();
-                props.setPostArray(posts);
+            if (!props.postArray || props.postArray.length < 100) {
+                try {
+                    const postRes = await fetch("https://jsonplaceholder.typicode.com/posts");
+                    const apiPosts = await postRes.json();
 
-                let allComments = [];
-                for (const post of posts) {
-                    const commentRes = await fetch(`https://jsonplaceholder.typicode.com/posts/${post.id}/comments`);
-                    const fetchedComments = await commentRes.json();
-                    allComments = [...allComments, ...fetchedComments];
+                    props.setPostArray(prevPosts => {
+                        const existingIds = new Set(prevPosts.map(post => post.id));
+                        const newPosts = apiPosts.filter(apiPost => !existingIds.has(apiPost.id));
+                        return [...prevPosts, ...newPosts];
+                    });
+                } catch (error) {
+                    console.error("Failed to fetch data:", error);
                 }
-                setComments(allComments);
             }
         }
         loadData();
-    }, [props.postArray.length]);
+    }, [props.postArray]);
 
-    function navComment(id) {
-        setCommentId(id)
-    }
-    const navigate = useNavigate()
-    function postComments(commentObj) {
-        if (props.currUser !== "") {
-            setComments([...comments, commentObj])
-        }
-        else {
-            alert("You are not logged in. Please log in to continue")
-            navigate("/")
-        }
-    }
-    const postCards = props.postArray.slice(1).map((p, index) =>
+    const postCards = props.postArray.map((p) =>
         <li className="listItem" key={p.id}>
             <PostCard
                 p={p}
                 currUser={props.currUser}
-                showCommentId={showCommentId}
-                navComment={navComment}
-                postComments={postComments}
-                comments={comments}
-                setComments={setComments}
+                deletePost={props.deletePost}
             />
-
         </li>
 
     )
 
     return (
-        <div>
-            <Nav></Nav>
+        <>
+            <Nav currUser={props.currUser}></Nav>
 
-            <div className="post-container">
-                <h2 className="heading">Share your thoughts!</h2>
-                <ul className="post-list">{postCards}</ul>
+            <div className={styles.postContainer}>
+                <div className={styles.heading}>
+                    <h1>Hi, {props.currUser.name}!👋</h1>
+                    <p>Discover what everyone is talkin about!</p>
+                </div>
+                <div className={styles.sectionDivider}>
+                    <h2>Latest posts</h2>
+                    <hr />
+                </div>
+                <ul className={styles.postList}>{postCards}</ul>
             </div>
-        </div>
+        </>
     );
 }
 export default Post
