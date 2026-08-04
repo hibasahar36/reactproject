@@ -21,6 +21,12 @@
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
 }
 
+.postMetadata {
+    font-size: 0.85rem;
+    color: #8aa0b9;
+    margin-bottom: 0.5rem;
+}
+
 
 .commentBody p {
     margin: 0;

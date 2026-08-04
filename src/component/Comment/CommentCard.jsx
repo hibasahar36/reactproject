@@ -20,6 +20,11 @@ function CommentCard(props) {
 
     return (
         <div className={styles.commentCard}>
+
+            <div className={styles.postMetadata}>
+                <p>{props.c.name}</p>
+            </div>
+
             <div className={styles.commentBody}>
                 <p>{props.c.body}</p>
             </div>

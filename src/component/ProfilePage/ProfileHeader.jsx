@@ -30,7 +30,12 @@ function ProfileHeader(props) {
                     <p><MdEmail className="Icon" /> {props.currUser.email}</p>
                     <p>
                         <FaCalendarAlt className="Icon" />
-                        Joined: {props.currUser?.joined?.split('T')[0]}
+                        Joined: {new Date(props.currUser.joined).toLocaleDateString("em-GB", {
+                            day: "2-digit",
+                            month: "long",
+                            year: "numeric"
+                        })
+                        }
                     </p>
                     <p><FaPenToSquare className="Icon" />Posts: {myPostNum}</p>
                 </div>
