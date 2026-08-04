@@ -19,23 +19,6 @@
     color: #333;
 }
 
-
-/* .commentInputField {
-    padding: 10px 14px;
-    font-size: 1rem;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    outline: none;
-    transition: border-color 0.2s ease;
-}
-
-
-.commentInputField:focus {
-    border-color: #26667F;
-    box-shadow: 0 0 0 2px rgba(38, 102, 127, 0.2);
-} */
-
-
 .commentButtonGroup {
     display: flex;
     justify-content: flex-end;
@@ -58,20 +41,3 @@
 .btnPrimary:hover {
     background-color: #1d4d60;
 }
-
-
-/* .btnSecondary {
-    background-color: transparent;
-    color: #26667F;
-    border: 1px solid #26667F;
-    padding: 8px 16px;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.btnSecondary:hover {
-    background-color: #f0f6f8;
-} */

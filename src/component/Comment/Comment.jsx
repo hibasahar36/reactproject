@@ -29,7 +29,7 @@ function Comment(props) {
 
     function post(commentText) {
         const obj = createCommentobj(commentText)
-        const newArray = ([...props.comments, obj])
+        const newArray = ([obj, ...props.comments])
         props.setComments(newArray)
     }
 
