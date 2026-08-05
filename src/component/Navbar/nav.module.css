@@ -40,6 +40,7 @@
 }
 
 .rightnav button {
+    font-size: 0.9rem;
     padding: 0.9rem;
     width: 100%;
     background-color: #1A73E8;

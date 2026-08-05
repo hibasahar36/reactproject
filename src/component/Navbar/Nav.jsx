@@ -33,7 +33,7 @@ function Nav(props) {
             </div>
 
             <div className={styles.rightnav}>
-                <button onClick={handleSignOut}><FaRightFromBracket /> Sign out</button>
+                <button onClick={handleSignOut}><FaRightFromBracket className={styles.reactIcon} /> Sign out</button>
             </div>
 
         </div >
