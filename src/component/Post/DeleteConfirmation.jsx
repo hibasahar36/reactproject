@@ -1,10 +1,12 @@
 import styles from "./DeleteConfirmation.module.css";
 
 function DeleteConfirmation(props) {
+
     function confirm() {
         props.deletePost(props.p.id)
         props.closeModal()
     }
+    
     return (
         <div className={styles.overlay}>
             <div className={styles.confirmationContainer}>

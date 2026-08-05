@@ -1,5 +1,6 @@
 .createPostContainer {
     max-width: 1200px;
+    width: 100%;
     margin: 0.25rem auto;
     padding: 40px;
     background-color: #ffffff;
@@ -54,4 +55,11 @@
 
 .createBtn:active {
     transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .createBtn {
+        padding: 0.5rem 1rem;
+        width: 50%
+    }
 }

@@ -4,6 +4,7 @@ import InputFeild from "./InputFeild"
 import styles from "./SignupForm.module.css";
 
 function SignupForm(props) {
+
     const formik = useFormik({
         initialValues: {
             name: '',
@@ -23,9 +24,9 @@ function SignupForm(props) {
                 .required("Password is required"),
             confirmPassword: Yup.string()
                 .required("Confirm Your Password")
-                .oneOf([Yup.ref("password")])
+                .oneOf([Yup.ref("password")], "Password must match")
         }),
-        onSubmit: (values, actions) => {
+        onSubmit: (values, { resetForm }) => {
             const savedUser = JSON.parse(localStorage.getItem("users")) || []
             const isUsed = savedUser.some(user => user.email === values.email)
             if (isUsed) {
@@ -38,53 +39,33 @@ function SignupForm(props) {
                 password: values.password,
             };
             props.handleSignup(user)
+            resetForm();
         },
     })
+
+    const feilds = [{ name: "name", type: "text" },
+    { name: "email", type: "text" },
+    { name: "password", type: "password" },
+    { name: "confirmPassword", type: "password" }
+    ]
 
     return (
         <form className={styles.formCard} onSubmit={formik.handleSubmit}>
             <h1 className={styles.title}>Sign Up</h1>
             <span className={styles.subtitle}>Please enter your details</span>
 
-            <InputFeild
-                feildName={"name"}
-                type={"text"}
-                handleChange={formik.handleChange}
-                handleBlur={formik.handleBlur}
-                value={formik.values.name}
-                error={formik.touched.name && formik.errors.name}
-                errorMessage={formik.errors.name}
-            />
-
-            <InputFeild
-                feildName={"email"}
-                type={"text"}
-                handleChange={formik.handleChange}
-                handleBlur={formik.handleBlur}
-                value={formik.values.email}
-                error={formik.touched.email && formik.errors.email}
-                errorMessage={formik.errors.email}
-            />
-
-            <InputFeild
-                feildName={"password"}
-                type={"password"}
-                handleChange={formik.handleChange}
-                handleBlur={formik.handleBlur}
-                value={formik.values.password}
-                error={formik.touched.password && formik.errors.password}
-                errorMessage={formik.errors.password}
-            />
-
-            <InputFeild
-                feildName={"confirmPassword"}
-                type={"password"}
-                handleChange={formik.handleChange}
-                handleBlur={formik.handleBlur}
-                value={formik.values.confirmPassword}
-                error={formik.touched.confirmPassword && formik.errors.confirmPassword}
-                errorMessage={formik.errors.confirmPassword}
-            />
+            {feilds.map(feild => (
+                <InputFeild
+                    feildName={feild.name}
+                    type={feild.type}
+                    handleChange={formik.handleChange}
+                    handleBlur={formik.handleBlur}
+                    value={formik.values[feild.name]}
+                    error={formik.touched[feild.name] && formik.errors[feild.name]}
+                    errorMessage={formik.errors[feild.name]}
+                />
+            )
+            )}
 
             <div className={styles.singupButton}><button type="submit">SignUp</button></div>
 

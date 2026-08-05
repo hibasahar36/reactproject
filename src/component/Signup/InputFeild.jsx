@@ -1,4 +1,5 @@
 import styles from "./InputFeild.module.css";
+import { memo } from "react"
 
 function InputFeild(props) {
 
@@ -19,4 +20,4 @@ function InputFeild(props) {
     );
 
 }
-export default InputFeild
+export default memo(InputFeild)

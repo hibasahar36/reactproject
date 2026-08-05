@@ -1,13 +1,16 @@
 import styles from "./mypost.module.css"
 import PostCard from "../Post/PostCard";
+import { useMemo } from "react";
 
 function MyPost(props) {
-    const myPost = (props.postArray || []).filter(p => p.userId == props.currUser.id)
-        .map((p) => (
-            <li className="mypostContainer" key={p.id}>
-                <PostCard p={p} currUser={props.currUser} deletePost={props.deletePost} />
-            </li>
-        ))
+    const myPost = useMemo(() => {
+        return props.postArray.filter(p => p.userId == props.currUser.id)
+            .map((p) => (
+                <li className="mypostContainer" key={p.id}>
+                    <PostCard p={p} currUser={props.currUser} deletePost={props.deletePost} />
+                </li>
+            ))
+    }, [props.currUser], props.postArray)
 
     return (
         <div className={styles.mypost}>

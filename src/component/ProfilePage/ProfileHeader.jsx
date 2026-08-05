@@ -4,6 +4,7 @@ import { MdEmail } from "react-icons/md";
 import { FaCalendarAlt } from "react-icons/fa";
 import { FaPenToSquare } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
+import { useMemo } from "react";
 import styles from "./profileHeader.module.css"
 function ProfileHeader(props) {
 
@@ -15,7 +16,9 @@ function ProfileHeader(props) {
         navigate("/")
     }
 
-    const myPost = props.postArray.filter(p => p.userId == props.currUser.id)
+    const myPost = useMemo(() => {
+        return props.postArray.filter(p => p.userId === props.currUser.id);
+    }, [props.postArray, props.currUser.id]);
     const myPostNum = myPost.length
 
     return (<>

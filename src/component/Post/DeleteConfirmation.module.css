@@ -9,7 +9,8 @@
 }
 
 .confirmationContainer {
-    width: 380px;
+    max-width: 380px;
+    width: 100%;
     background: #ffffff;
     padding: 2rem;
     border-radius: 16px;

@@ -1,5 +1,5 @@
 import { Routes, Route, useNavigate } from "react-router-dom"
-import { useState } from "react"
+import { useCallback, useState } from "react"
 import LoginPage from "./component/Login/LoginPage"
 import SignupPage from "./component/Signup/SignupPage"
 import Post from "./component/Post/Post"
@@ -14,23 +14,7 @@ function App() {
 
   const [currUser, setCurrUser] = useState(() => { return JSON.parse(localStorage.getItem("currentUser")) || null });
 
-  const [postArray, setPostArray] = useState(() => {
-    const savedPost = localStorage.getItem("posts")
-    try {
-      if (savedPost) {
-        const parsedData = JSON.parse(savedPost);
-        if (Array.isArray(parsedData)) {
-          return parsedData;
-        }
-        return []
-      }
-    }
-    catch (error) {
-      console.error("failed to load post ", error)
-      return []
-    }
-    return []
-  });
+  const [postArray, setPostArray] = useState(() => { return JSON.parse(localStorage.getItem("posts")) || null });
 
   const navigate = useNavigate()
 
@@ -49,10 +33,10 @@ function App() {
     navigate("/Post")
   }
 
-  function handleCurrUser(currentUser) {
+  const handleCurrUser = useCallback((currentUser) => {
     setCurrUser(currentUser)
     localStorage.setItem("currentUser", JSON.stringify(currentUser))
-  }
+  }, [])
 
   function addNewPost(post) {
     const newId = Date.now();
@@ -64,10 +48,16 @@ function App() {
     console.log(post)
   }
 
-  function deletePost(id) {
+  const deletePost = useCallback((id) => {
     const newArray = postArray.filter(p => p.id !== id);
     setPostArray(newArray);
     localStorage.setItem("posts", JSON.stringify(newArray))
+  }, [])
+
+  const postProps = {
+    currUser,
+    postArray,
+    deletePost
   }
 
   return (
@@ -83,34 +73,26 @@ function App() {
 
       <Route path="/Post" element={<ProtectedRoutes currentUser={currUser}>
         <Post
-          currUser={currUser}
-          postArray={postArray}
-          setPostArray={setPostArray}
-          deletePost={deletePost} />
+          {...postProps}
+          setPostArray={setPostArray} />
       </ProtectedRoutes>} />
 
       <Route path="/Post/:postId" element={<ProtectedRoutes currentUser={currUser}>
         <SinglePost
-          currUser={currUser}
-          postArray={postArray}
-          setPostArray={setPostArray}
-          deletePost={deletePost} />
+          {...postProps}
+          setPostArray={setPostArray} />
       </ProtectedRoutes>} />
 
       <Route path="/CreatePost" element={<ProtectedRoutes currentUser={currUser}>
         <CreatePost
-          currUser={currUser}
-          postArray={postArray}
-          deletePost={deletePost}
+          {...postProps}
           addNewPost={addNewPost} />
       </ProtectedRoutes>} />
 
       <Route path="/Profile" element={<ProtectedRoutes currentUser={currUser}>
         <Profile
-          postArray={postArray}
-          currUser={currUser}
-          setCurrUser={setCurrUser}
-          deletePost={deletePost} />
+          {...postProps}
+          setCurrUser={setCurrUser} />
       </ProtectedRoutes>} />
     </Routes>
   );

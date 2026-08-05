@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Comment from "../Comment/Comment";
 import DeleteConfirmation from "./DeleteConfirmation";
 import commentIcon from "../../assets/comment-icon.jfif";
@@ -16,11 +16,10 @@ function PostCard(props) {
         return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
     }
 
-    function viewPost() {
-        console.log("view post ran")
+    const viewPost = useCallback(() => {
         const postId = props.p.id
         navigate(`/Post/${postId}`)
-    }
+    }, [props.p.id])
 
     function calcPostAge() {
         const millisecs = Date.now() - props.p.created;

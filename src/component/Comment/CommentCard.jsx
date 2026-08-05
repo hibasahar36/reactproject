@@ -1,22 +1,10 @@
-import { useFormik } from "formik";
-import * as Yup from "yup"
 import styles from "./CommentCard.module.css"
-import { useNavigate } from "react-router-dom";
+import { memo } from "react";
+import InputFeild from "../Signup/InputFeild";
+import EditCommentForm from "./EditCommentForm";
+import React from "react";
+
 function CommentCard(props) {
-
-    const navigate = useNavigate()
-
-    const formik = useFormik({
-        initialValues: {
-            body: ''
-        },
-        validationSchema: Yup.object({
-            body: Yup.string().required("Required")
-        }),
-        onSubmit: values => {
-            props.updatedComment(values.body)
-        }
-    })
 
     return (
         <div className={styles.commentCard}>
@@ -30,32 +18,19 @@ function CommentCard(props) {
             </div>
 
             <div className={styles.commentFooter}>
-                {props.c.email === props.currUser.email &&
+                {props.c.email === props.currUser.email && !(props.editingCommentId === props.c.id) ?
                     <>
                         <button onClick={() => props.edit(props.c.id)}>Edit</button>
                         <button className="delete-btn" onClick={() => props.deleteComment(props.c.id)}>Delete</button>
-                    </>
+                    </> : null
                 }
 
-                {(props.editingCommentId === props.c.id && props.editComment) && (
-
-                    <form onSubmit={formik.handleSubmit}>
-                        <label>Comment:</label>
-                        <InputFeild
-                            feildName={"body"}
-                            type={"text"}
-                            handleChange={formik.handleChange}
-                            handleBlur={formik.handleBlur}
-                            value={formik.values.body}
-                            error={formik.touched.body && formik.errors.body}
-                            errorMessage={formik.errors.body}
-                        />
-                        <button type="submit" >Save</button>
-                    </form>
+                {(props.editingCommentId === props.c.id) && (
+                    <EditCommentForm id={props.c.id} body={props.c.body} updatedComment={props.updatedComment} />
                 )}
             </div>
         </div >
     );
 }
 
-export default CommentCard;
+export default memo(CommentCard);

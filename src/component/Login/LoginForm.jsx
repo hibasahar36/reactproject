@@ -21,7 +21,7 @@ function LoginForm(props) {
             password: Yup.string()
                 .required("password is required"),
         }),
-        onSubmit: (values) => {
+        onSubmit: (values, { resetForm }) => {
             const found = props.users.find(user => user.email === values.email && user.password === values.password)
             if (found === undefined) {
                 alert("User does not exist. Sign up to continue")
@@ -34,10 +34,15 @@ function LoginForm(props) {
                     joined: found.joined,
                 }
                 props.handleCurrUser(currentUser)
+                resetForm();
                 navigate("/Post")
             }
         }
     })
+
+    const feilds = [
+        { name: "email", type: "text" },
+        { name: "password", type: "password" }]
 
     return (
         <form className={styles.formCard} onSubmit={formik.handleSubmit}>
@@ -45,24 +50,17 @@ function LoginForm(props) {
                 <h1 className={styles.title}>Log In</h1>
                 <span className={styles.subtitle}>Please enter your details</span>
             </div>
-            <InputFeild
-                feildName={"email"}
-                type={"text"}
-                handleChange={formik.handleChange}
-                handleBlur={formik.handleBlur}
-                value={formik.values.email}
-                error={formik.touched.email && formik.errors.email}
-                errorMessage={formik.errors.email}
-            />
-            <InputFeild
-                feildName={"password"}
-                type={"password"}
-                handleChange={formik.handleChange}
-                handleBlur={formik.handleBlur}
-                value={formik.values.password}
-                error={formik.touched.password && formik.errors.password}
-                errorMessage={formik.errors.password}
-            />
+            {feilds.map(feild => (
+                <InputFeild
+                    feildName={feild.name}
+                    type={feild.type}
+                    handleChange={formik.handleChange}
+                    handleBlur={formik.handleBlur}
+                    value={formik.values[feild.name]}
+                    error={formik.touched[feild.name] && formik.errors[feild.name]}
+                    errorMessage={formik.errors[feild.name]}
+                />)
+            )}
             <div className={styles.LoginButton}><button type="submit">Log in</button></div>
             <p className={styles.linkPara}>
                 Don't have an account? <Link to="/SignupPage">Sign up</Link>

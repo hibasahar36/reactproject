@@ -6,7 +6,7 @@ import * as Yup from "yup"
 function CommentInput(props) {
 
     function handlePostClick(body) {
-        props.post(body)
+        props.postComment(body)
         formik.resetForm()
     }
 
