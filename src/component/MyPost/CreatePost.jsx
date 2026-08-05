@@ -19,7 +19,7 @@ function CreatePost(props) {
 
     return (
         <>
-            <Nav currUser={props.currUser} />
+            <Nav currUser={props.currUser} setCurrUser={props.setCurrUser} />
 
             <div className={styles.createPostContainer}>
 

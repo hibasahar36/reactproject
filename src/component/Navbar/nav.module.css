@@ -21,8 +21,7 @@
     margin-left: 2rem;
 }
 
-.leftnav a,
-.rightnav a {
+.leftnav a {
     color: #202124;
 }
 
@@ -38,6 +37,16 @@
     align-items: center;
     font-size: large;
     margin-right: 4rem;
+}
+
+.rightnav button {
+    padding: 0.9rem;
+    width: 100%;
+    background-color: #1A73E8;
+    color: #F4F0FF;
+    border: none;
+    border-radius: 0.5rem;
+    margin: 0;
 }
 
 .navLink {

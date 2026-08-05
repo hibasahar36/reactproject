@@ -57,7 +57,8 @@ function App() {
   const postProps = {
     currUser,
     postArray,
-    deletePost
+    deletePost,
+    setCurrUser,
   }
 
   return (

@@ -8,14 +8,6 @@ import { useMemo } from "react";
 import styles from "./profileHeader.module.css"
 function ProfileHeader(props) {
 
-    const navigate = useNavigate()
-
-    function handleSignOut() {
-        props.setCurrUser(null)
-        localStorage.removeItem("currentUser")
-        navigate("/")
-    }
-
     const myPost = useMemo(() => {
         return props.postArray.filter(p => p.userId === props.currUser.id);
     }, [props.postArray, props.currUser.id]);

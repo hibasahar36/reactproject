@@ -41,7 +41,7 @@ function Post(props) {
 
     return (
         <>
-            <Nav currUser={props.currUser}></Nav>
+            <Nav currUser={props.currUser} setCurrUser={props.setCurrUser}></Nav>
 
             <div className={styles.postContainer}>
                 <div className={styles.heading}>

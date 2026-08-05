@@ -52,6 +52,7 @@ function LoginForm(props) {
             </div>
             {feilds.map(feild => (
                 <InputFeild
+                    key={feild.name}
                     feildName={feild.name}
                     type={feild.type}
                     handleChange={formik.handleChange}

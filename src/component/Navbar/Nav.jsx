@@ -1,5 +1,5 @@
 import styles from "./nav.module.css"
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { FaHouse } from "react-icons/fa6";
 import { FaPenToSquare } from "react-icons/fa6";
 import { FaUserCircle } from "react-icons/fa";
@@ -7,6 +7,15 @@ import { FaRightFromBracket } from "react-icons/fa6";
 
 function Nav(props) {
     const location = useLocation()
+    const navigate = useNavigate()
+
+    function handleSignOut() {
+        props.setCurrUser(null);
+        localStorage.removeItem("currentUser");
+
+        navigate("/", { replace: true });
+    }
+
     return (
         <div className={styles.navContainer}>
 
@@ -24,9 +33,7 @@ function Nav(props) {
             </div>
 
             <div className={styles.rightnav}>
-                <NavLink to="/" className={({ isActive }) =>
-                    isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink
-                }><FaRightFromBracket /> Sign out</NavLink>
+                <button onClick={handleSignOut}><FaRightFromBracket /> Sign out</button>
             </div>
 
         </div >

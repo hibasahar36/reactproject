@@ -1,9 +1,7 @@
-import { Navigate } from "react-router-dom"
+import { Navigate } from "react-router-dom";
 
 function ProtectedRoutes({ currentUser, children }) {
-    if (!currentUser) {
-        return <Navigate to="/" replace />
-    }
-    return children
+    return currentUser ? children : <Navigate to="/" replace />;
 }
-export default ProtectedRoutes
+
+export default ProtectedRoutes;
