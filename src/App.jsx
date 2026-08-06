@@ -9,6 +9,7 @@ import Profile from "./component/ProfilePage/Profile"
 import ProtectedRoutes from "./component/ProtectedRoutes/ProtectedRoutes"
 import PublicRoutes from "./component/PublicRoutes/PublicRoutes"
 import SinglePost from "./component/SinglePost/SinglePost"
+import NotFound from "./component/NotFound/NotFound"
 import Nav from "./component/Navbar/Nav"
 
 function App() {
@@ -111,6 +112,7 @@ function App() {
             {...postProps}
             setCurrUser={setCurrUser} />
         </ProtectedRoutes>} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   );

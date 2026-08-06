@@ -21,10 +21,10 @@ function LoginForm(props) {
             password: Yup.string()
                 .required("password is required"),
         }),
-        onSubmit: (values, { resetForm }) => {
+        onSubmit: (values, actions) => {
             const found = props.users.find(user => user.email === values.email && user.password === values.password)
-            if (found === undefined) {
-
+            if (!found) {
+                actions.setFieldError("password", "Invalid email or password")
             }
             else {
                 const currentUser = {
@@ -34,7 +34,7 @@ function LoginForm(props) {
                     joined: found.joined,
                 }
                 props.handleCurrUser(currentUser)
-                resetForm();
+                actions.resetForm();
                 navigate("/Post")
             }
         }

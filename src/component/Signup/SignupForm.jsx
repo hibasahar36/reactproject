@@ -26,12 +26,12 @@ function SignupForm(props) {
                 .required("Confirm Your Password")
                 .oneOf([Yup.ref("password")], "Password must match")
         }),
-        onSubmit: (values, { resetForm }) => {
+        onSubmit: (values, actions) => {
             const savedUser = JSON.parse(localStorage.getItem("users")) || []
             const isUsed = savedUser.some(user => user.email === values.email)
             if (isUsed) {
                 actions.setFieldError("email", "This eamil is already registered")
-                return
+                actions.resetForm
             }
             const user = {
                 name: values.name,
