@@ -19,8 +19,6 @@ function CreatePost(props) {
 
     return (
         <>
-            <Nav currUser={props.currUser} setCurrUser={props.setCurrUser} />
-
             <div className={styles.createPostContainer}>
 
                 <div className={styles.header}>
@@ -31,12 +29,14 @@ function CreatePost(props) {
 
                 {showForm &&
                     <div className={styles.form}>
-                        <CreatePostForm postArray={props.postArray} currUser={props.currUser} addNewPost={props.addNewPost} />
+                        <CreatePostForm postArray={props.postArray}
+                            currUser={props.currUser}
+                            addNewPost={props.addNewPost} />
                     </div>
                 }
 
                 <div className={styles.posts}>
-                    <MyPost postArray={props.postArray} currUser={props.currUser} deletePost={props.deletePost} />
+                    <MyPost postArray={props.postArray} setPostArray={props.setPostArray} currUser={props.currUser} deletePost={props.deletePost} />
                 </div>
 
             </div>

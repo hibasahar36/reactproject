@@ -52,7 +52,6 @@ function SinglePost(props) {
 
     return (
         <>
-            <Nav />
             <div className={styles.singlePostContainer}>
                 <div className={styles.singlePostHeader}>
                     <button type="button" onClick={() => navigate(-1)}>←back</button>

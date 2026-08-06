@@ -1,6 +1,7 @@
 .postcontainer {
-    width: 22rem;
-    height: 17rem;
+    width: 100%;
+    max-width: 22rem;
+    min-height: 19rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -76,14 +77,14 @@
 
 .postFooter {
     display: flex;
-    gap: 1rem;
+    gap: 0.75rem;
     align-items: flex-start;
     margin-top: 0.5rem;
     padding: 0;
 }
 
 .postFooter button {
-    width: 6.85rem;
+    width: 6rem;
     height: 2.25rem;
     border: solid white 1px;
     border-radius: 8px;
@@ -92,10 +93,11 @@
     font-weight: 50;
     font-size: medium;
     transition: .25s ease;
-    padding: 0.5rem;
+    padding: 0.25rem;
 }
 
-.viewBtn {
+.viewBtn,
+.editbtn {
     background: #1A73E8;
 }
 

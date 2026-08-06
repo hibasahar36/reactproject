@@ -7,10 +7,15 @@ function MyPost(props) {
         return props.postArray.filter(p => p.userId == props.currUser.id)
             .map((p) => (
                 <li className="mypostContainer" key={p.id}>
-                    <PostCard p={p} currUser={props.currUser} deletePost={props.deletePost} />
+                    <PostCard p={p}
+                        currUser={props.currUser}
+                        deletePost={props.deletePost}
+                        postArray={props.postArray}
+                        setPostArray={props.setPostArray}
+                    />
                 </li>
             ))
-    }, [props.currUser], props.postArray)
+    }, [props.currUser, props.postArray])
 
     return (
         <div className={styles.mypost}>

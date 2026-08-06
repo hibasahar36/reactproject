@@ -1,8 +1,10 @@
 .profileHeaderContainer {
     max-width: 1500px;
     width: 100%;
-    margin: 1rem auto;
+    margin: 0.25rem auto;
     padding: 0 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
 }
 
 .profileCard {
@@ -12,19 +14,18 @@
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
     display: flex;
     align-items: center;
-    gap: 2.5rem;
+    gap: 4rem;
 }
 
 .profileLeft {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     gap: 1rem;
     margin-left: 1rem;
 }
 
 .profileImg {
-    margin-left: 1rem;
-    margin-bottom: 4rem;
+    margin: 0;
     width: 9rem;
     height: 9rem;
     border: 3px solid #1A73E8;
@@ -38,7 +39,7 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    padding-left: 5rem;
+    flex: 1;
     gap: 1.5rem;
 }
 
@@ -72,4 +73,52 @@
     width: 1.25rem;
     height: 1.25rem;
     color: #222425;
+}
+
+@media (max-width: 768px) {
+
+    .profileHeaderContainer {
+        padding: 0 1rem;
+    }
+
+    .profileCard {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        padding: 2rem 1.5rem;
+        gap: 2rem;
+    }
+
+    .profileLeft {
+        margin-left: 0;
+        align-items: center;
+    }
+
+    .profileImg {
+        margin: 0;
+        width: 7rem;
+        height: 7rem;
+    }
+
+    .profileRight {
+        padding-left: 0;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .profileRight h2 {
+        font-size: 1.8rem;
+    }
+
+    .profileRight h2::after {
+        margin: .5rem auto 1rem;
+        width: 50%;
+    }
+
+    .profileRight p {
+        justify-content: center;
+        font-size: 1rem;
+        flex-wrap: wrap;
+    }
 }

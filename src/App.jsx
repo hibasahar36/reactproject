@@ -1,4 +1,4 @@
-import { Routes, Route, useNavigate } from "react-router-dom"
+import { Routes, Route, useNavigate, useLocation } from "react-router-dom"
 import { useCallback, useState } from "react"
 import LoginPage from "./component/Login/LoginPage"
 import SignupPage from "./component/Signup/SignupPage"
@@ -7,7 +7,9 @@ import Comment from "./component/Comment/Comment"
 import CreatePost from "./component/MyPost/CreatePost"
 import Profile from "./component/ProfilePage/Profile"
 import ProtectedRoutes from "./component/ProtectedRoutes/ProtectedRoutes"
+import PublicRoutes from "./component/PublicRoutes/PublicRoutes"
 import SinglePost from "./component/SinglePost/SinglePost"
+import Nav from "./component/Navbar/Nav"
 
 function App() {
   const [users, setUsers] = useState(() => { return JSON.parse(localStorage.getItem("users")) || [] });
@@ -45,7 +47,6 @@ function App() {
     const updatedPosts = [post, ...postArray]
     setPostArray(updatedPosts)
     localStorage.setItem("posts", JSON.stringify(updatedPosts))
-    console.log(post)
   }
 
   const deletePost = useCallback((id) => {
@@ -61,41 +62,57 @@ function App() {
     setCurrUser,
   }
 
+  const location = useLocation()
+
+  const hideNav = location.pathname === "/" || location.pathname === "/SignupPage"
+
   return (
-    <Routes>
-      <Route path="/" element={<LoginPage
-        users={users}
-        handleCurrUser={handleCurrUser}
-      />} />
+    <>
+      {!hideNav && <Nav currUser={currUser} setCurrUser={setCurrUser} />}
+      <Routes>
+        <Route path="/" element={
+          <PublicRoutes currentUser={currUser}>
+            <LoginPage
+              users={users}
+              handleCurrUser={handleCurrUser}
+            />
+          </PublicRoutes>
+        } />
 
-      <Route path="/SignupPage" element={<SignupPage
-        handleSignup={handleSignup}
-      />} />
+        <Route path="/SignupPage" element={
+          <PublicRoutes currentUser={currUser} >
+            <SignupPage
+              handleSignup={handleSignup}
+            />
+          </PublicRoutes>
+        } />
 
-      <Route path="/Post" element={<ProtectedRoutes currentUser={currUser}>
-        <Post
-          {...postProps}
-          setPostArray={setPostArray} />
-      </ProtectedRoutes>} />
+        <Route path="/Post" element={<ProtectedRoutes currentUser={currUser}>
+          <Post
+            {...postProps}
+            setPostArray={setPostArray} />
+        </ProtectedRoutes>} />
 
-      <Route path="/Post/:postId" element={<ProtectedRoutes currentUser={currUser}>
-        <SinglePost
-          {...postProps}
-          setPostArray={setPostArray} />
-      </ProtectedRoutes>} />
+        <Route path="/Post/:postId" element={<ProtectedRoutes currentUser={currUser}>
+          <SinglePost
+            {...postProps}
+            setPostArray={setPostArray} />
+        </ProtectedRoutes>} />
 
-      <Route path="/CreatePost" element={<ProtectedRoutes currentUser={currUser}>
-        <CreatePost
-          {...postProps}
-          addNewPost={addNewPost} />
-      </ProtectedRoutes>} />
+        <Route path="/CreatePost" element={<ProtectedRoutes currentUser={currUser}>
+          <CreatePost
+            {...postProps}
+            setPostArray={setPostArray}
+            addNewPost={addNewPost} />
+        </ProtectedRoutes>} />
 
-      <Route path="/Profile" element={<ProtectedRoutes currentUser={currUser}>
-        <Profile
-          {...postProps}
-          setCurrUser={setCurrUser} />
-      </ProtectedRoutes>} />
-    </Routes>
+        <Route path="/Profile" element={<ProtectedRoutes currentUser={currUser}>
+          <Profile
+            {...postProps}
+            setCurrUser={setCurrUser} />
+        </ProtectedRoutes>} />
+      </Routes>
+    </>
   );
 }
 
