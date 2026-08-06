@@ -36,6 +36,13 @@ function Post(props) {
         loadData();
     }, [props.postArray]);
 
+    useEffect(() => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        })
+    }, [currPage])
+
     const postCards = currPosts.map((p) =>
         <li className="listItem" key={p.id}>
             <PostCard

@@ -10,11 +10,9 @@ function Pagination(props) {
                 return <button key={index}
                     className={page === props.currPage ? `${styles.PaginationButton} ${styles.active}` : styles.PaginationButton}
                     onClick={() => {
-                        props.setCurrPage(page); window.scrollTo({
-                            top: 0,
-                            behavior: 'smooth'
-                        })
-                    }}>
+                        props.setCurrPage(page)
+                    }
+                    }>
                     {page}</button>
             }
             )}
