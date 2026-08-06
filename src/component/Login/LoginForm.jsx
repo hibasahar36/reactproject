@@ -24,7 +24,7 @@ function LoginForm(props) {
         onSubmit: (values, { resetForm }) => {
             const found = props.users.find(user => user.email === values.email && user.password === values.password)
             if (found === undefined) {
-                alert("User does not exist. Sign up to continue")
+
             }
             else {
                 const currentUser = {

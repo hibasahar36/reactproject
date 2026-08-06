@@ -16,7 +16,7 @@ function App() {
 
   const [currUser, setCurrUser] = useState(() => { return JSON.parse(localStorage.getItem("currentUser")) || null });
 
-  const [postArray, setPostArray] = useState(() => { return JSON.parse(localStorage.getItem("posts")) || null });
+  const [postArray, setPostArray] = useState(() => { return JSON.parse(localStorage.getItem("posts")) || [] });
 
   const navigate = useNavigate()
 
